@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وجهات سياحية - ليبيا</title>
+<style>
+    main{
+    max-width:1200px;
+    margin:60px auto;
+    padding:0 20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.section-title{
+    grid-column:1/-1;
+    text-align:center;
+    font-size:2.2rem;
+    margin:60px 0 20px;
+    color:#1a4e36;
+}
+
+/* ================= CARD ================= */
+.card{
+    position:relative;
+    border-radius:16px;
+    overflow:hidden;
+  /*  box-shadow:0 8px 20px rgba(0,0,0,0.15);*/
+    transition:0.4s;
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    transition:0.5s;
+}
+
+.card:hover img{
+    transform:scale(1.1);
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+ //*   background:linear-gradient(to bottom,rgba(0,0,0,0.2),rgba(0,0,0,0.7));*/
+}
+.more-btn{
+    display:inline-block;
+    margin-top:12px;
+    padding:8px 18px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.25);
+    color:#fff;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:14px;
+    transition:0.3s ease;
+    backdrop-filter: blur(6px);
+}
+
+.more-btn:hover{
+    background:#ffffff;
+    color:#1a4e36;
+    transform:scale(1.08);
+}
+.more-btn{
+    opacity:0;
+    transform:translateY(10px);
+}
+
+.card:hover .more-btn{
+    opacity:1;
+    transform:translateY(0);
+}
+.card-content{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    right:20px;
+    color:white;
+    transform: translateY(40px);
+    opacity:0;
+    transition: all 0.6s ease;
+}
+
+.card-content h2{
+    font-size:1.6rem;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+
+.card-content p{
+    font-size:0.95rem;
+    margin-top:10px;
+    opacity:0;
+    transform: translateY(15px);
+    transition: all 0.6s ease;
+    transition-delay: 0.15s;
+}
+
+.card-content a{
+    display:inline-block;
+    margin-top:12px;
+    padding:8px 18px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.2);
+    color:white;
+    font-weight:bold;
+    text-decoration:none;
+    opacity:0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+    transition-delay: 0.3s;
+}
+
+.card-content a:hover{
+    background:white;
+    color:#000;
+}
+.card:hover .card-content{
+    transform: translateY(0);
+    opacity:1;
+}
+
+.card:hover .card-content p,
+.card:hover .card-content a{
+    opacity:1;
+    transform: translateY(0);
+}
+.card:hover{
+    transform: translateY(-12px) scale(1.1);
+
+    
+}
+.card-content p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    overflow: hidden;       /* اخفاء الزائد */
+    white-space: nowrap;    /* النص في سطر واحد */
+    display: block;
+    box-sizing: border-box;
+    animation: scrollText 10s linear infinite;
+}
+
+/* حركة النص من اليمين لليسار */
+@keyframes scrollText {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* عند Hover على الكارد، تكبّر البطاقة وتحافظ على حركة النص */
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+body { margin:0; font-family:'Cairo', sans-serif; background:#f2f2f2; }
+
+/* هيدر مع صورة + كتابة متحركة */
+.dest-hero {
+  height:60vh;
+  background:url("krka-8274679.jpg") center/cover no-repeat;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  position:relative;
+
+}
+.dest-typing {
+  font-size:3rem;
+  font-weight:bold;
+  border-right:3px solid white;
+  white-space:nowrap;
+  overflow:hidden;
+  animation:typing 5s steps(40) infinite alternate;
+}
+@keyframes typing { from { width:0; } to { width:500px; } }
+
+/* قسم البطائق */
+.sections { display:flex; flex-wrap:wrap; justify-content:center; gap:30px; margin:40px 20px; }
+.section-box { background:white; flex:1 1 250px; max-width:300px; border-radius:15px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.2); text-align:center; transition:0.3s; }
+.section-box img { width:100%; height:180px; object-fit:cover; }
+.section-box h3 { margin:15px 0; color:#1a4e36; }
+.section-box:hover { transform:scale(1.05); box-shadow:0 10px 25px rgba(0,0,0,0.3); }
+
+nav { background:#1a4e36; padding:15px 40px; display:flex; justify-content:flex-start; gap:20px; position:sticky; top:0; }
+nav a { color:white; text-decoration:none; font-weight:bold; padding:8px 15px; border-radius:25px; transition:0.3s; }
+nav a:hover { background:rgba(255,255,255,0.3); }
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+.quick-cards {
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    margin:30px 0;
+}
+
+.quick-card {
+    width:80px;
+    height:80px;
+    border-radius:12px;
+    overflow:hidden;
+    background:#d6b212;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font-size:12px;
+    cursor:pointer;
+    transition: all 0.3s ease;
+    flex-shrink:0;
+}
+
+.quick-card:hover {
+    transform:scale(1.2);
+    background:#92b612;
+}
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+    .header-title{font-size:2.3rem;}
+    nav ul{flex-direction:column;}
+}
+
+
+
+@keyframes pop{
+    from{
+        transform:scale(0.8);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+
+
+/* عنوان القسم */
+#booking {
+    margin: 60px 20px;
+    text-align: center;
+}
+
+#booking .section-title {
+    font-size: 2rem;
+    color: #1a3e4e5e;
+    margin-bottom: 20px;
+}
+
+/* صندوق الحجز */
+.booking-box {
+    max-width: 450px;
+    margin: auto;
+    background: rgba(182, 204, 194, 0.85);
+    padding: 30px;
+    border-radius: 20px;
+    color: white;
+    backdrop-filter: blur(12px);
+}
+
+/* فورم الحجز */
+.booking-form {
+    display: grid;
+    gap: 15px;
+}
+
+.booking-form input,
+.booking-form select {
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+/* زر الإرسال */
+.booking-form button {
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    background: #fff;
+    color: #1a4e36;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.booking-form button:hover {
+    background: #3b7a57;
+    color: white;
+}
+
+
+/* ================= FOOTER ================= */
+.site-footer{
+    background:#0f2f25;
+    color:#eee;
+    margin-top:60px;
+}
+
+.footer-content{
+    max-width:1200px;
+    margin:auto;
+    padding:40px 20px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap:30px;
+}
+
+.footer-box h3{
+    margin-bottom:15px;
+    color:#9fe6c3;
+}
+
+.footer-box p,
+.footer-box li{
+    font-size:14px;
+    line-height:1.8;
+}
+
+.footer-box ul{
+    list-style:none;
+}
+
+.footer-box ul li a{
+    color:#eee;
+    text-decoration:none;
+}
+
+.footer-box ul li a:hover{
+    text-decoration:underline;
+}
+
+.footer-bottom{
+    text-align:center;
+    padding:15px;
+    background:#091d17;
+    font-size:13px;
+}
+.social-icons a{
+    display:inline-block;
+    margin:5px;
+    font-size:22px;
+    width:44px;
+    height:44px;
+    line-height:44px;
+    text-align:center;
+    border-radius:50%;
+    background: rgba(255,255,255,0.15);
+    color:white;
+    transition: all 0.3s ease;
+}
+.social-icons a:hover{
+    background:#9fe6c3;
+    color:#000;
+    transform: translateY(-5px);
+}
+
+
+</style>
+</head>
+<body>
+
+<nav>
+    <ul>
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="#heritage">المعالم</a></li>
+<li><a href="#nature">الطبيعة</a></li>
+<li><a href="#lakes">البحيرات والعيون</a></li>
+<li><a href="#booking">حجز زيارة</a></li>
+</ul>
+</nav>
+
+<!-- هيدر مع كتابة متحركة -->
+<section class="dest-hero">
+  <div class="dest-typing">اكتشف أجمل الوجهات السياحية في ليبيا</div>
+</section>
+
+<div class="quick-cards">
+    <div class="quick-card" onclick="scrollToSection('heritage')">المعالم</div>
+    <div class="quick-card" onclick="scrollToSection('lakes')">الطبيعة</div>
+    <div class="quick-card" onclick="scrollToSection('nature')">البحيرات والعيون</div>
+</div>
+
+<script>
+function scrollToSection(sectionId) {
+    const section = document.getElementById(sectionId);
+    if(section) {
+        section.scrollIntoView({behavior: 'smooth'});
+    }
+}
+</script>
+<main>
+
+<h2 id="heritage" class="section-title">🏛️ المعالم الأثرية</h2>
+
+<div class="card">
+<img src="labda4.jpg">
+<div class="overlay"></div>
+<div class="card-content">
+<h2>لبدة الكبرى</h2>
+<p>من أعظم المدن الرومانية في إفريقيا.</p>
+<a href="#" class="more-btn">المزيد</a>
+</div>
+</div>
+
+<div class="card">
+<img src="seprath.jpg">
+<div class="overlay"></div>
+<div class="card-content">
+<h2>صبراتة</h2>
+<p>مدينة مسرحية رومانية مطلة على البحر.</p>
+</div>
+</div>
+<div class="card">
+    <img src="gdames.jpg" alt="غدامس">
+    <div class="overlay"></div>
+    <div class="card-content">
+        <h2>غدامس القديمة</h2>
+        <p>مدينة صحراوية تاريخية تُعرف بلؤلؤة الصحراء.</p>
+        <a href="https://ar.wikipedia.org/wiki/غدامس" class="more-btn" target="_blank">المزيد</a>
+    </div>
+</div>
+
+
+<h2 id="nature" class="section-title">🌄 المناظر الطبيعية</h2>
+
+<div class="card">
+<img src="jabal.jpg">
+<div class="overlay"></div>
+<div class="card-content">
+<h2>الجبل الأخضر</h2>
+<p>طبيعة خضراء وينابيع وهواء نقي.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="desert.jpg">
+<div class="overlay"></div>
+<div class="card-content">
+<h2>الصحراء الليبية</h2>
+<p>سحر الرمال والواحات.</p>
+</div>
+</div>
+<div class="card">
+    <img src="wadikof.jpg" alt="وادي الكوف">
+    <div class="overlay"></div>
+    <div class="card-content">
+        <h2>وادي الكوف</h2>
+        <p>وادي طبيعي خلاب في الجبل الأخضر.</p>
+        <a href="#" class="more-btn">المزيد</a>
+    </div>
+</div>
+<div class="card">
+    <img src="header2.jpg" alt="وادي الكوف">
+    <div class="overlay"></div>
+    <div class="card-content">
+        <h2> الجبل الغربي</h2>
+        <p>وادي طبيعي خلاب في الجبل الأخضر.</p>
+        <a href="#" class="more-btn">المزيد</a>
+    </div>
+</div>
+
+<div class="card">
+    <img src="rashlal.jpg" alt="رأس الهلال">
+    <div class="overlay"></div>
+    <div class="card-content">
+        <h2>رأس الهلال</h2>
+        <p>شاطئ صخري ساحر ومناظر بحرية خلابة.</p>
+        <a href="#" class="more-btn">المزيد</a>
+    </div>
+</div>
+<div class="card">
+    <img src="shalal.jpg" alt="شلال بالفو">
+    <div class="overlay"></div>
+    <div class="card-content">
+        <h2>شلال بالڤو</h2>
+        <p>شلال طبيعي موسمي يقع في منطقة الجبل الأخضر، يتميز بجماله وقت هطول الأمطار.</p>
+        <a href="#" class="more-btn">المزيد</a>
+    </div>
+</div>
+
+<div class="card">
+    <img src="akakos" alt="جبال أكاكوس">
+    <div class="overlay"></div>
+    <div class="card-content">
+        <h2>جبال أكاكوس</h2>
+        <p>جبال صخرية تحتوي على نقوش ورسومات ما قبل التاريخ.</p>
+        <a href="https://ar.wikipedia.org/wiki/أكاكوس" class="more-btn" target="_blank">المزيد</a>
+    </div>
+</div>
+<div class="card">
+    <img src="wadidarna.jpg" alt="وادي درنة">
+    <div class="overlay"></div>
+    <div class="card-content">
+        <h2>وادي درنة</h2>
+        <p>وادي طبيعي يخترق مدينة درنة ويتميز بالجبال الخضراء والمشاهد الخلابة.</p>
+        <a href="#" class="more-btn">المزيد</a>
+    </div>
+</div>
+<div class="card">
+    <img src="gaba.jpg" alt="غابات الجبل الأخضر">
+    <div class="overlay"></div>
+    <div class="card-content">
+        <h2>غابات الجبل الأخضر</h2>
+        <p>غابات طبيعية كثيفة وهواء نقي ومناظر خلابة.</p>
+        <a href="#" class="more-btn">المزيد</a>
+    </div>
+</div>
+
+
+<h2 id="lakes" class="section-title">💧 البحيرات والواحات</h2>
+
+<div class="card">
+<img src="LAKEOBARE.jpg">
+<div class="overlay"></div>
+<div class="card-content">
+<h2>بحيرات أوباري</h2>
+<p>بحيرات وسط الصحراء في مشهد فريد.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="AINBLUE.jpg">
+<div class="overlay"></div>
+<div class="card-content">
+<h2>عين زرقاء</h2>
+<p>نبع مائي طبيعي بالجبل الأخضر.</p>
+</div>
+</div>
+<div class="card">
+    <img src="gaberoun.jpg" alt="بحيرة قبر">
+    <div class="overlay"></div>
+    <div class="card-content">
+        <h2>بحيرة قبرعون</h2>
+        <p>من أشهر بحيرات أوباري، تحيط بها الكثبان الرملية والنخيل.</p>
+        <a href="#" class="more-btn">المزيد</a>
+    </div>
+</div>
+
+<div class="card">
+    <img src="omwater.jpg" alt="بحيرة أم الماء">
+    <div class="overlay"></div>
+    <div class="card-content">
+        <h2>واحة أم الماء</h2>
+        <p>واحة صحراوية هادئة ذات مياه نقية في فزان.</p>
+        <a href="#" class="more-btn">المزيد</a>
+    </div>
+</div>
+<div class="card">
+    <img src="wahaalhamra.jpg" alt="عين زرقة">
+    <div class="overlay"></div>
+    <div class="card-content">
+        <h2>واحة الطروحه الحمراء</h2>
+        <a href="#" class="more-btn">المزيد</a>
+    </div>
+</div>
+
+<div class="card">
+    <img src="aindabosa.jpg" alt="عين ">
+    <div class="overlay"></div>
+    <div class="card-content">
+        <h2>عين دبوسه</h2>
+    
+        <a href="#" class="more-btn">المزيد</a>
+    </div>
+</div>
+
+
+
+</main>
+<!-- قسم الرحلة السياحية -->
+<!-- قسم الحجز المختصر -->
+<section id="booking">
+  <h2 class="section-title">📅 حجز زيارتك</h2>
+
+  <div class="booking-box">
+    <form class="booking-form">
+      
+      <input type="text" placeholder="الاسم الكامل" required>
+      <input type="email" placeholder="البريد الإلكتروني" required>
+      <input type="date" required>
+
+      <select required>
+        <option value="">اختر الموقع</option>
+        <option>وادي درنة</option>
+        <option>شلال بالڤو</option>
+        <option>بحيرات أوباري</option>
+      </select>
+
+      <button type="submit">إرسال الطلب</button>
+
+    </form>
+  </div>
+</section>
+
+
+<footer class="site-footer scroll-animate">
+    <div class="footer-content">
+
+        <!-- عن الموقع -->
+        <div class="footer-box">
+            <h3>عن الموقع</h3>
+            <p>
+                منصة تعريفية تسلّط الضوء على أجمل المعالم الأثرية
+                والمناظر الطبيعية في ليبيا بأسلوب عصري وسياحي.
+            </p>
+        </div>
+
+        <!-- روابط -->
+        <div class="footer-box">
+            <h3>روابط سريعة</h3>
+            <ul>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#nature">الطبيعة</a></li>
+                <li><a href="#lakes">البحيرات</a></li>
+                <li><a href="#visit">حجز زيارة</a></li>
+            </ul>
+        </div>
+
+        <!-- تواصل + أيقونات -->
+        <div class="footer-box">
+            <h3>تابعنا</h3>
+            <div class="social-icons">
+                <a href="#">🌐</a>
+                <a href="#">📘</a>
+                <a href="#">📸</a>
+                <a href="#">💬</a>
+            </div>
+            <p style="margin-top:10px;">واتساب متاح للحجوزات</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 – Visit Libya | جميع الحقوق محفوظة
+    </div>
+</footer>
+
+<script>
+const animatedElements = document.querySelectorAll(".scroll-animate");
+
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+},{threshold:0.2});
+
+animatedElements.forEach(el=>observer.observe(el));
+</script>
+
+
+
+
+</body>
+</html>

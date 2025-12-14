@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اتصل بنا - Visit Libya</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+    margin:0; padding:0; box-sizing:border-box; 
+    font-family:'Cairo', Arial, sans-serif;
+}
+
+/* خلفية بصور */
+body{
+    background: url(cover2.jpg) center/cover no-repeat fixed;
+    color:#333;
+}
+
+/* طبقة تعتيم */
+.overlay{
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(4px);
+    min-height: 100vh;
+    padding-bottom:40px;
+}
+
+/* الهيدر */
+header{
+    height:230px; 
+    background: rgba(26,78,54,0.8);
+    backdrop-filter: blur(5px);
+    display:flex; justify-content:center; align-items:center;
+    color:white; font-size:2.3rem; font-weight:bold; text-align:center;
+}
+
+/* الحاوية */
+.container{
+    max-width:1200px; margin:40px auto; padding:0 20px; 
+    display:flex; flex-wrap:wrap; gap:40px;
+}
+
+/* فورم */
+.contact-form, .map-section{
+    flex:1 1 400px; 
+    background: rgba(255,255,255,0.15); 
+    backdrop-filter: blur(12px);
+    padding:30px; border-radius:18px;
+    color:white;
+}
+
+/* عنوان */
+.contact-form h2, .map-section h2{
+    margin-bottom:20px; color:#fff;
+}
+
+/* حقول */
+.input-group{
+    position:relative;
+}
+.input-group i{
+    position:absolute; top:50%; transform:translateY(-50%);
+    right:12px; color:#1a4e36;
+}
+.contact-form input, .contact-form textarea{
+    width:100%; padding:12px 40px 12px 12px;
+    margin-bottom:15px; border:none;
+    border-radius:12px; outline:none;
+    background:rgba(255,255,255,0.85);
+}
+
+/* زر الإرسال */
+.contact-form button{
+    background:#1a4e36; color:white; padding:12px 20px;
+    border:none; border-radius:12px;
+    cursor:pointer; font-size:17px; transition:0.3s ease;
+}
+.contact-form button:hover{
+    background:#146436;
+}
+
+/* رسالة نجاح */
+#successMessage{
+    display:none; color:#00ff9d; font-weight:bold; margin-top:10px;
+}
+
+/* الخريطة */
+.map-section iframe{
+    width:100%; height:100%; min-height:350px; border-radius:15px; border:none;
+}
+
+.info-box{
+    background:rgba(255,255,255,0.15);
+    border-radius:15px;
+    backdrop-filter:blur(10px);
+    padding:20px; margin-top:25px; color:white;
+}
+.info-box h3{
+    color:#fff; margin-bottom:10px;
+}
+.info-box p{ margin:6px 0; }
+
+/* أنميشن */
+.fade-in{
+    opacity:0; 
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s forwards ease-out;
+}
+@keyframes fadeInUp{
+    to{ opacity:1; transform:translateY(0);}
+}
+
+@media(max-width:768px){
+    .container{flex-direction:column;}
+}
+.back-btn{
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(26,78,54,0.85);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    backdrop-filter: blur(6px);
+    transition: 0.3s;
+    z-index: 9999;
+}
+
+.back-btn:hover{
+    background: rgba(20,60,40,0.95);
+    transform: scale(1.05);
+}
+.site-footer{
+    background:#0f2f25;
+    color:#eee;
+    margin-top:60px;
+}
+
+.footer-content{
+    max-width:1200px;
+    margin:auto;
+    padding:40px 20px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap:30px;
+}
+
+.footer-box h3{
+    margin-bottom:15px;
+    color:#9fe6c3;
+}
+
+.footer-box p,
+.footer-box li{
+    font-size:14px;
+    line-height:1.8;
+}
+
+.footer-box ul{
+    list-style:none;
+}
+
+.footer-box ul li a{
+    color:#eee;
+    text-decoration:none;
+}
+
+.footer-box ul li a:hover{
+    text-decoration:underline;
+}
+
+.footer-bottom{
+    text-align:center;
+    padding:15px;
+    background:#091d17;
+    font-size:13px;
+}
+.social-icons a{
+    display:inline-block;
+    margin:5px;
+    font-size:22px;
+    width:44px;
+    height:44px;
+    line-height:44px;
+    text-align:center;
+    border-radius:50%;
+    background: rgba(255,255,255,0.15);
+    color:white;
+    transition: all 0.3s ease;
+}
+.social-icons a:hover{
+    background:#9fe6c3;
+    color:#000;
+    transform: translateY(-5px);
+}
+
+</style>
+</head>
+
+<body>
+<div class="overlay">
+
+<header class="fade-in">
+📍 تواصل معنا
+</header>
+
+<div class="container fade-in">
+    
+    <div class="map-section fade-in">
+        <h2>موقعنا على الخريطة</h2>
+        <iframe 
+            src="https://maps.google.com/maps?q=Tripoli,%20Libya&z=14&output=embed" 
+            loading="lazy">
+        </iframe>
+    </div>
+
+
+    <div class="contact-form">
+        <h2>أرسل لنا رسالة</h2>
+
+        <form id="contactForm">
+
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" placeholder="الاسم الكامل" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" placeholder="البريد الإلكتروني" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-message"></i>
+                <textarea placeholder="رسالتك" rows="5" required></textarea>
+            </div>
+
+            <button type="submit">إرسال</button>
+            <p id="successMessage">✅ تم إرسال طلبك بنجاح!</p>
+
+        </form>
+
+        <div class="info-box fade-in">
+            <h3>📞 معلومات التواصل</h3>
+            <p><i class="fa-solid fa-location-dot"></i> جنزور – ليبيا</p>
+            <p><i class="fa-solid fa-phone"></i> 000000000</p>
+            <p><i class="fa-solid fa-envelope"></i> info@visitlibya.com</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// رسالة نجاح
+const form = document.getElementById('contactForm');
+const successMessage = document.getElementById('successMessage');
+
+form.addEventListener('submit', function(e){
+    e.preventDefault();
+    successMessage.style.display = 'block';
+    form.reset();
+});
+</script>
+
+</div>
+<a href="index.html" class="back-btn">
+    ⬅ رجوع
+</a>
+<footer class="site-footer scroll-animate">
+    <div class="footer-content">
+
+        <!-- عن الموقع -->
+        <div class="footer-box">
+            <h3>عن الموقع</h3>
+            <p>
+                منصة تعريفية تسلّط الضوء على أجمل المعالم الأثرية
+                والمناظر الطبيعية في ليبيا بأسلوب عصري وسياحي.
+            </p>
+        </div>
+
+        <!-- روابط -->
+        <div class="footer-box">
+            <h3>روابط سريعة</h3>
+            <ul>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#nature">الطبيعة</a></li>
+                <li><a href="#lakes">البحيرات</a></li>
+                <li><a href="#visit">حجز زيارة</a></li>
+            </ul>
+        </div>
+
+        <!-- تواصل + أيقونات -->
+        <div class="footer-box">
+            <h3>تابعنا</h3>
+            <div class="social-icons">
+                <a href="#">🌐</a>
+                <a href="#">📘</a>
+                <a href="#">📸</a>
+                <a href="#">💬</a>
+            </div>
+            <p style="margin-top:10px;">واتساب متاح للحجوزات</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 – Visit Libya | جميع الحقوق محفوظة
+    </div>
+</footer>
+
+<script>
+const animatedElements = document.querySelectorAll(".scroll-animate");
+
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+},{threshold:0.2});
+
+animatedElements.forEach(el=>observer.observe(el));
+</script>
+
+
+
+</body>
+</html>

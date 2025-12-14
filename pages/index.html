@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اكتشف ليبيا</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo', sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+/* ================= NAV ================= */
+nav{
+    position:fixed;
+    top:0;
+    right:0;
+    width:100%;
+    padding:15px 40px;
+    display:flex;
+ 
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(6px);
+}
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+nav ul li a{
+    color:white;
+    font-weight:bold;
+    text-decoration:none;
+    font-size:16px;
+}
+nav ul li a:hover{
+       background:rgba(255,255,255,0.3);
+  transform: scale(1.1);
+}
+
+/* ================= HERO ================= */
+header{
+    height:500px;
+    background:url("headerimg.jpg") center/cover no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+    z-index: 1000;
+    position:relative;
+}
+
+header::after{
+    content:"";
+    position:absolute;
+    inset:0;
+ /*   background:rgba(0,0,0,0.55);*/
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero-title{
+    font-size:45px;
+    margin-bottom:10px;
+    text-shadow:0 0 10px black;
+}
+
+.typing-text{
+    font-size:22px;
+    font-weight:bold;
+    color:#ffd56b;
+    border-right:3px solid #ffd56b;
+    width:330px;
+    margin:auto;
+    overflow:hidden;
+    white-space:nowrap;
+    animation: typing 8s steps(40) infinite alternate;
+}
+
+@keyframes typing{
+    0%{ width:0; }
+    50%{ width:330px; }
+    100%{ width:0; }
+}
+
+/* ================= ABOUT SECTION ================= */
+.about{
+    max-width:900px;
+    margin:80px auto;
+    text-align:center;
+    padding:20px;
+}
+
+.about h2{
+    color:#1a4e36;
+    margin-bottom:15px;
+    font-size:28px;
+}
+
+.about p{
+    font-size:18px;
+    line-height:1.8;
+    color:#333;
+}
+
+/* ================= DESTINATIONS PREVIEW ================= */
+.destinations{
+    max-width:1100px;
+    margin:50px auto;
+}
+
+.destinations h2{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:28px;
+    color:#1a4e36;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 4px 15px rgba(0,0,0,0.15);
+    transition:0.3s;
+}
+
+.card img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+}
+
+.card h3{
+    padding:15px;
+    font-size:20px;
+    color:#333;
+}
+.card:hover{
+    transform: scale(1.1);
+}
+.view-more{
+    display:block;
+    width:180px;
+    margin:25px auto 0;
+    text-align:center;
+    padding:12px;
+    background:#1a4e36;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.view-more:hover{
+    background:#50da9c;
+}
+.view-more:active{
+    color: #000;
+}
+/* FOOTER */
+
+/* ================= FOOTER ================= */
+.site-footer{
+    background:#0f2f25;
+    color:#eee;
+    margin-top:60px;
+}
+
+.footer-content{
+    max-width:1200px;
+    margin:auto;
+    padding:40px 20px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap:30px;
+}
+
+.footer-box h3{
+    margin-bottom:15px;
+    color:#9fe6c3;
+}
+
+.footer-box p,
+.footer-box li{
+    font-size:14px;
+    line-height:1.8;
+}
+
+.footer-box ul{
+    list-style:none;
+}
+
+.footer-box ul li a{
+    color:#eee;
+    text-decoration:none;
+}
+
+.footer-box ul li a:hover{
+    text-decoration:underline;
+}
+
+.footer-bottom{
+    text-align:center;
+    padding:15px;
+    background:#091d17;
+    font-size:13px;
+}
+.social-icons a{
+    display:inline-block;
+    margin:5px;
+    font-size:22px;
+    width:44px;
+    height:44px;
+    line-height:44px;
+    text-align:center;
+    border-radius:50%;
+    background: rgba(255,255,255,0.15);
+    color:white;
+    transition: all 0.3s ease;
+}
+.social-icons a:hover{
+    background:#9fe6c3;
+    color:#000;
+    transform: translateY(-5px);
+}
+.welcome-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:10000;
+}
+
+.welcome-box{
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding:30px;
+    width:320px;
+    border-radius:20px;
+    text-align:center;
+    color:white;
+    border:1px solid rgba(255,255,255,0.3);
+    animation: pop 0.6s ease;
+}
+
+.welcome-box h2{
+    margin-bottom:10px;
+    font-size:26px;
+}
+
+.welcome-box p{
+    line-height:1.6;
+    font-size:16px;
+}
+
+.welcome-box button{
+    margin-top:20px;
+    padding:10px 26px;
+    border:none;
+    border-radius:20px;
+    background:#1a5f47;
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+}
+
+@keyframes pop{
+    from{
+        transform:scale(0.8);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+</style>
+</head>
+<div id="welcomePopup" class="welcome-overlay">
+    <div class="welcome-box">
+        <h2>👋 مرحبًا بك</h2>
+        <p>في عالم السياحة الليبية<br>
+        اكتشف التاريخ، الطبيعة، والجمال الخفي</p>
+
+        <button onclick="closeWelcome()">ابدأ الرحلة</button>
+    </div>
+</div>
+<script>
+window.onload = function(){
+    document.getElementById("welcomePopup").style.display = "flex";
+}
+
+function closeWelcome(){
+    document.getElementById("welcomePopup").style.display = "none";
+}
+</script>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="logo" style="color:white;font-weight:bold;font-size:20px;">Visit Libya</div>
+    <ul>
+        <li><a href="#">الرئيسية</a></li>
+        <li><a href="weghat.html">الوجهات</a></li>
+        <li><a href="#about">نبذة عنا</a></li>
+        <li><a href="conact us.html">اتصل بنا</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<header>
+    <div class="hero-content">
+        <h1 class="hero-title">اكتشف ليبيا بين التاريخ والطبيعة</h1>
+        <div class="typing-text">مدن أثرية • مناظر طبيعية • بحيرات ساحرة</div>
+    </div>
+</header>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2>نبذة عن موقعنا</h2>
+    <p>
+        نسعى لتقديم دليل سياحي شامل يعرض أجمل المعالم في ليبيا،
+        ويجمع بين التاريخ العريق والطبيعة الساحرة من أجل تجربة سفر مميزة.
+    </p>
+</section>
+
+<!-- DESTINATIONS PREVIEW -->
+<section class="destinations">
+    <h2>وجهات سياحية مميزة</h2>
+
+    <div class="cards">
+        <div class="card">
+            <img src="labda4.jpg">
+            <h3>لبدة الكبرى</h3>
+        </div>
+
+        <div class="card">
+            <img src="jabal.jpg">
+            <h3>الجبل الأخضر</h3>
+        </div>
+
+        <div class="card">
+            <img src="gaberoun.jpg">
+            <h3>بحيرة قبرعون</h3>
+        </div>
+    </div>
+
+    <a href="weghat.html" class="view-more">عرض جميع الوجهات</a>
+</section>
+
+<footer
+ class="site-footer scroll-animate">
+    <div class="footer-content">
+
+        <!-- عن الموقع -->
+        <div class="footer-box">
+            <h3>عن الموقع</h3>
+            <p>
+                منصة تعريفية تسلّط الضوء على أجمل المعالم الأثرية
+                والمناظر الطبيعية في ليبيا بأسلوب عصري وسياحي.
+            </p>
+        </div>
+
+        <!-- روابط -->
+        <div class="footer-box">
+            <h3>روابط سريعة</h3>
+            <ul>
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#nature">الطبيعة</a></li>
+                <li><a href="#lakes">البحيرات</a></li>
+                <li><a href="#visit">حجز زيارة</a></li>
+            </ul>
+        </div>
+
+        <!-- تواصل + أيقونات -->
+        <div class="footer-box">
+            <h3>تابعنا</h3>
+            <div class="social-icons">
+                <a href="#">🌐</a>
+                <a href="#">📘</a>
+                <a href="#">📸</a>
+                <a href="#">💬</a>
+            </div>
+            <p style="margin-top:10px;">واتساب متاح للحجوزات</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 – Visit Libya | جميع الحقوق محفوظة
+    </div>
+</footer>
+
+<script>
+const animatedElements = document.querySelectorAll(".scroll-animate");
+
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+},{threshold:0.2});
+
+animatedElements.forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
